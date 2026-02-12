@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h4 class="card-title">{% if course %}Edit Course{% else %}Create Course{% endif %}</h4>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    <form method="post">
+      <div class="mb-2">
+        <label class="form-label">Code</label>
+        <input name="code" class="form-control" value="{{ course.code if course else '' }}" required>
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Title</label>
+        <input name="title" class="form-control" value="{{ course.title if course else '' }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Credit</label>
+        <input name="credit" class="form-control" type="number" value="{{ course.credit if course else 3 }}">
+      </div>
+      <button class="btn btn-primary" type="submit">{% if course %}Update{% else %}Create{% endif %}</button>
+      <a class="btn btn-secondary ms-2" href="{{ url_for('admin.courses_list') }}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

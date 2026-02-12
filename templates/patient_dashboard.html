@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>My Appointments</h3>
+<p><a class="btn btn-sm btn-primary" href="{{ url_for('appointments.view_doctors_for_patient') }}">Find Doctors</a></p>
+
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead class="table-light"><tr><th>ID</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for a in appointments %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.doctor.name if a.doctor else '—' }}</td>
+        <td>{{ a.date }}</td>
+        <td>{{ a.time }}</td>
+        <td>{{ a.status }}</td>
+        <td>
+          {% if a.status == 'Booked' %}
+            <form style="display:inline" method="post" action="{{ url_for('appointments.cancel_appointment', appt_id=a.id) }}">
+              <button class="btn btn-sm btn-outline-danger" type="submit">Cancel</button>
+            </form>
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('appointments.reschedule_appointment', appt_id=a.id) }}">Reschedule</a>
+          {% else %}
+            <small class="text-muted">{{ a.status }}</small>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

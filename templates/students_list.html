@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Students</h3>
+  {% if current_user.is_authenticated and current_user.role == 'admin' %}
+    <a id="create-student-link" class="btn btn-sm btn-success" href="{{ url_for('admin.create_student') }}">Create new student</a>
+  {% endif %}
+</div>
+
+<div class="table-responsive">
+  <table id="students-table" class="table table-striped table-bordered align-middle">
+    <thead class="table-light">
+      <tr><th>ID</th><th>Name</th><th>Email</th><th>Age</th><th>Courses</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td class="nowrap">{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.age }}</td>
+        <td>
+          {% if s.courses %}
+            {% for c in s.courses %}
+              <div><strong>{{ c.code }}</strong> — {{ c.title }}</div>
+            {% endfor %}
+          {% else %}
+            <div class="text-muted">—</div>
+          {% endif %}
+        </td>
+        <td>
+          {% if current_user.is_authenticated and current_user.role == 'admin' %}
+            <a id="edit-student-{{ s.id }}" class="btn btn-sm btn-outline-primary me-1" href="{{ url_for('admin.update_student', student_id=s.id) }}">Edit</a>
+            <form id="delete-student-form-{{ s.id }}" action="{{ url_for('admin.delete_student', student_id=s.id) }}" method="post" style="display:inline;">
+              <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+            </form>
+          {% else %}
+            <small class="text-muted">—</small>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

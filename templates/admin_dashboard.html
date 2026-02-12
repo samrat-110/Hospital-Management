@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Admin Dashboard</h3>
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="card card-small p-3">
+      <h6 class="mb-0">Total Doctors</h6>
+      <h2 class="mt-2">{{ total_doctors }}</h2>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-small p-3">
+      <h6 class="mb-0">Total Patients</h6>
+      <h2 class="mt-2">{{ total_patients }}</h2>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-small p-3">
+      <h6 class="mb-0">Total Appointments</h6>
+      <h2 class="mt-2">{{ total_appointments }}</h2>
+    </div>
+  </div>
+</div>
+
+<h5>Upcoming Booked Appointments</h5>
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead class="table-light"><tr><th>ID</th><th>Doctor</th><th>Patient</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for a in upcoming %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.doctor.name if a.doctor else '—' }}</td>
+        <td>{{ a.patient_id }}</td>
+        <td>{{ a.date }}</td>
+        <td>{{ a.time }}</td>
+        <td>{{ a.status }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

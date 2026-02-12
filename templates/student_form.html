@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h4 class="card-title">{% if student %}Edit Student{% else %}Create Student{% endif %}</h4>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    <form id="student-form" method="post">
+      <div class="mb-2">
+        <label class="form-label">Name</label>
+        <input id="name" name="name" class="form-control" value="{{ student.name if student else '' }}" required>
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Email</label>
+        <input id="email" name="email" class="form-control" value="{{ student.email if student else '' }}" required>
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Age</label>
+        <input id="age" name="age" class="form-control" type="number" value="{{ student.age if student else '' }}">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Enroll in Courses</label>
+        <select id="courses" name="courses" multiple size="6" class="form-select">
+          {% set selected_ids = [] %}
+          {% if student and student.courses %}
+            {% for sc in student.courses %}
+              {% set _ = selected_ids.append(sc.id) %}
+            {% endfor %}
+          {% endif %}
+          {% for c in courses %}
+            <option value="{{ c.id }}" {% if c.id in selected_ids %}selected{% endif %}>{{ c.code }} — {{ c.title }}</option>
+          {% endfor %}
+        </select>
+        <small class="text-muted">Hold Ctrl/Cmd to select multiple</small>
+      </div>
+
+      <button id="student-submit" class="btn btn-primary" type="submit">{% if student %}Update{% else %}Create{% endif %}</button>
+      <a href="{{ url_for('admin.students_list') }}" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

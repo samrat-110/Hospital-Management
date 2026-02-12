@@ -1,0 +1,27 @@
+openapi: 3.0.0
+info:
+  title: Hospital Management System - Appointment Endpoints
+  version: 1.0.0
+
+paths:
+  /appointments/book/{doctor_id}:
+    post:
+      summary: Book an appointment with a doctor
+      parameters:
+        - name: doctor_id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+  /appointments/cancel/{id}:
+    post:
+      summary: Cancel an appointment
+
+  /appointments/reschedule/{id}:
+    post:
+      summary: Reschedule an appointment
+
+  /appointments/doctor/complete/{id}:
+    post:
+      summary: Doctor completes appointment and adds diagnosis

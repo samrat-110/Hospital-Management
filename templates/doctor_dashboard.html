@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Doctor Dashboard {% if doctor %}- {{ doctor.name }}{% endif %}</h3>
+
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead class="table-light"><tr><th>ID</th><th>Patient</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for a in appointments %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>
+          {% if a.patient_id %}
+            {{ a.patient_id }}
+          {% else %}
+            -
+          {% endif %}
+        </td>
+        <td>{{ a.date }}</td>
+        <td>{{ a.time }}</td>
+        <td>{{ a.status }}</td>
+        <td>
+          {% if a.status == 'Booked' %}
+            <form method="post" action="{{ url_for('appointments.doctor_complete', appt_id=a.id) }}">
+              <div class="mb-1">
+                <input name="diagnosis" class="form-control form-control-sm" placeholder="Diagnosis">
+              </div>
+              <div class="mb-1">
+                <input name="prescription" class="form-control form-control-sm" placeholder="Prescription">
+              </div>
+              <div class="mb-1">
+                <input name="notes" class="form-control form-control-sm" placeholder="Notes">
+              </div>
+              <button class="btn btn-sm btn-success mt-1" type="submit">Mark Completed</button>
+            </form>
+            <form style="display:inline" method="post" action="{{ url_for('appointments.cancel_appointment', appt_id=a.id) }}">
+              <button class="btn btn-sm btn-outline-danger mt-1" type="submit">Cancel</button>
+            </form>
+          {% else %}
+            <div><strong>{{ a.status }}</strong></div>
+            {% if a.diagnosis %}<div><small><strong>Diagnosis:</strong> {{ a.diagnosis }}</small></div>{% endif %}
+            {% if a.prescription %}<div><small><strong>Prescription:</strong> {{ a.prescription }}</small></div>{% endif %}
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
